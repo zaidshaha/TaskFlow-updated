@@ -1,4 +1,8 @@
-const API_ROOT = `${import.meta.env.VITE_API_URL}/api`;
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || ""
+).replace(/\/+$/, "");
+
+const API_ROOT = `${API_BASE_URL}/api`;
 
 export function getToken() {
   return localStorage.getItem("taskflow_token");
